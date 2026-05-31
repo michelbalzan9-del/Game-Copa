@@ -1,3 +1,4 @@
 ## Código Criado na Disciplina de Pensamento Computacional"
 
-Feito pelo Marcão
+Feito por Michel Balzan da Veiga.
+RA : 1139750.
