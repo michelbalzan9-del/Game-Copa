@@ -12,10 +12,10 @@ while True:
     if len(nome) > 0: 
         break
     else:
-        print("Nome Inválido!")
+        print("Nickname Inválido!")
         
 tamanho = (800,200)
-pygame.display.set_caption("A Ùltima Dança em Pensamento Computacional")
+pygame.display.set_caption("World Cup - Neymar Game")
 icone  = pygame.image.load("bases/icone1.png")
 pygame.display.set_icon(icone)
 relogio = pygame.time.Clock()
@@ -27,13 +27,13 @@ fundo = pygame.image.load("bases/back.jpg")
 fundoDead = pygame.image.load("bases/FundoD.jpg")
 fundoStart = pygame.image.load("bases/FundoI.jpg")
 
-iron = pygame.image.load("bases/Neymar.png")
-iron = pygame.transform.scale(iron, (115,80))
-missel = pygame.image.load("bases/morte.png")
-missel = pygame.transform.scale(missel, (110,90))
-missileSound = pygame.mixer.Sound("bases/missile.wav")
-explosaoSound = pygame.mixer.Sound("bases/explosao.wav")
-pygame.mixer.music.load("bases/ironsound.mp3")
+neymar = pygame.image.load("bases/Neymar.png")
+neymar = pygame.transform.scale(neymar, (115,80))
+morteA = pygame.image.load("bases/morte.png")
+morteA = pygame.transform.scale(morteA, (110,90))
+morteSound = pygame.mixer.Sound("bases/somMorte.wav")
+overSound = pygame.mixer.Sound("bases/gameOver.wav")
+pygame.mixer.music.load("bases/Som.mp3")
 fonteMenu = pygame.font.SysFont("comicsans",18)
 
 def jogar():
@@ -44,11 +44,11 @@ def jogar():
     movimentoXPersona  = 0
     movimentoYPersona  = 0
     velocidadeMovPersona = 5
-    posicaoXMissel = 800
-    posicaoYMissel = 100
-    velocidadeMissel = 2
+    posicaoXMorte = 800
+    posicaoYMorte = 100
+    velocidadeMorte = 2
     pontos = 0
-    pygame.mixer.Sound.play(missileSound)
+    pygame.mixer.Sound.play(morteSound)
     pygame.mixer.music.play(-1)
     dificuldade = 20
     while True:
@@ -86,13 +86,13 @@ def jogar():
             posicaoYPersona = 150
             
             
-        posicaoXMissel = posicaoXMissel - velocidadeMissel
-        if posicaoXMissel < -125:
-            pygame.mixer.Sound.play(missileSound)
-            posicaoXMissel = 800
+        posicaoXMorte = posicaoXMorte - velocidadeMorte
+        if posicaoXMorte < -125:
+            pygame.mixer.Sound.play(morteSound)
+            posicaoXMorte = 800
             pontos = pontos + 1
-            velocidadeMissel = velocidadeMissel + 1
-            posicaoYMissel = random.randint(0,200)
+            velocidadeMorte = velocidadeMorte + 1
+            posicaoYMorte = random.randint(0,200)
                             
         tela.fill(branco)
         tela.blit(fundo, (fundoMov1,0) )
@@ -105,17 +105,17 @@ def jogar():
             fundoMov2 = 1129
         
         
-        tela.blit(iron, (posicaoXPersona,posicaoYPersona))
-        tela.blit( missel, (posicaoXMissel, posicaoYMissel) )
+        tela.blit(neymar, (posicaoXPersona,posicaoYPersona))
+        tela.blit( morteA, (posicaoXMorte, posicaoYMorte) )
         texto = fonteMenu.render("Pontos: "+str(pontos), True, branco)
         tela.blit(texto, (700,15))
             
         pixelsPersonaX = list(range(posicaoXPersona, posicaoXPersona+116))
         pixelsPersonaY = list(range(posicaoYPersona, posicaoYPersona+51))
-        pixelsMisselX = list(range(posicaoXMissel, posicaoXMissel + 125))
-        pixelsMisselY = list(range(posicaoYMissel, posicaoYMissel + 25))
-        if  len( list( set(pixelsMisselY).intersection(set(pixelsPersonaY))) ) > dificuldade:
-            if len( list( set(pixelsMisselX).intersection(set(pixelsPersonaX))   ) )  > dificuldade:
+        pixelsMorteX = list(range(posicaoXMorte, posicaoXMorte + 125))
+        pixelsMorteY = list(range(posicaoYMorte, posicaoYMorte + 25))
+        if  len( list( set(pixelsMorteY).intersection(set(pixelsPersonaY))) ) > dificuldade:
+            if len( list( set(pixelsMorteX).intersection(set(pixelsPersonaX))   ) )  > dificuldade:
                 escreverDados(nome, pontos)
                 dead()
                 
@@ -130,7 +130,7 @@ def jogar():
 
 def dead():
     pygame.mixer.music.stop()
-    pygame.mixer.Sound.play(explosaoSound)
+    pygame.mixer.Sound.play(overSound)
     larguraButtonStart = 150
     alturaButtonStart  = 40
     larguraButtonQuit = 150
