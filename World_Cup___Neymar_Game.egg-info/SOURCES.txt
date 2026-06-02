@@ -1,0 +1,5 @@
+setup.py
+World_Cup___Neymar_Game.egg-info/PKG-INFO
+World_Cup___Neymar_Game.egg-info/SOURCES.txt
+World_Cup___Neymar_Game.egg-info/dependency_links.txt
+World_Cup___Neymar_Game.egg-info/top_level.txt
