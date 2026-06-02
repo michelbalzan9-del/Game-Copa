@@ -14,7 +14,7 @@ while True:
     else:
         print("Nickname Inválido!")
         
-tamanho = (800,200)
+tamanho = (1000,700)
 pygame.display.set_caption("World Cup - Neymar Game")
 icone  = pygame.image.load("bases/icone1.png")
 pygame.display.set_icon(icone)
@@ -28,9 +28,9 @@ fundoDead = pygame.image.load("bases/FundoD.jpg")
 fundoStart = pygame.image.load("bases/FundoI.jpg")
 
 neymar = pygame.image.load("bases/Neymar.png")
-neymar = pygame.transform.scale(neymar, (115,80))
+neymar = pygame.transform.scale(neymar, (200,150))
 morteA = pygame.image.load("bases/morte.png")
-morteA = pygame.transform.scale(morteA, (110,90))
+morteA = pygame.transform.scale(morteA, (180,150))
 morteSound = pygame.mixer.Sound("bases/somMorte.wav")
 overSound = pygame.mixer.Sound("bases/gameOver.wav")
 pygame.mixer.music.load("bases/Som.mp3")
@@ -38,14 +38,14 @@ fonteMenu = pygame.font.SysFont("comicsans",18)
 
 def jogar():
     fundoMov1 = 0
-    fundoMov2 = 1129
-    posicaoXPersona = 0
+    fundoMov2 = 1000
+    posicaoXPersona = 50
     posicaoYPersona = 60
     movimentoXPersona  = 0
     movimentoYPersona  = 0
     velocidadeMovPersona = 5
-    posicaoXMorte = 800
-    posicaoYMorte = 100
+    posicaoXMorte = 1000
+    posicaoYMorte = 700
     velocidadeMorte = 2
     pontos = 0
     pygame.mixer.Sound.play(morteSound)
@@ -64,66 +64,60 @@ def jogar():
                 movimentoYPersona = 0
             elif evento.type == pygame.KEYUP and evento.key == pygame.K_DOWN:
                 movimentoYPersona = 0
-            elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_RIGHT:
-                movimentoXPersona = velocidadeMovPersona
-            elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_LEFT:
-                movimentoXPersona = -velocidadeMovPersona
-            elif evento.type == pygame.KEYUP and evento.key == pygame.K_RIGHT:
-                movimentoXPersona = 0
-            elif evento.type == pygame.KEYUP and evento.key == pygame.K_LEFT:
-                movimentoXPersona = 0
-                
         
         posicaoXPersona = posicaoXPersona + movimentoXPersona          
         posicaoYPersona = posicaoYPersona + movimentoYPersona            
         if posicaoXPersona < 0 :
             posicaoXPersona = 0
-        elif posicaoXPersona > 685:
-            posicaoXPersona = 685
+        elif posicaoXPersona > 1000:
+            posicaoXPersona = 1000
         if posicaoYPersona < 0 :
             posicaoYPersona = 0
-        elif posicaoYPersona > 150:
-            posicaoYPersona = 150
+        elif posicaoYPersona > 700:
+            posicaoYPersona = 700
             
             
         posicaoXMorte = posicaoXMorte - velocidadeMorte
         if posicaoXMorte < -125:
             pygame.mixer.Sound.play(morteSound)
-            posicaoXMorte = 800
+            posicaoXMorte = 1000
             pontos = pontos + 1
             velocidadeMorte = velocidadeMorte + 1
-            posicaoYMorte = random.randint(0,200)
+            posicaoYMorte = random.randint(0,700)
                             
         tela.fill(branco)
         tela.blit(fundo, (fundoMov1,0) )
         tela.blit(fundo, (fundoMov2,0) )
         fundoMov1 -= 1
         fundoMov2 -= 1
-        if fundoMov1 <= -1129:
-            fundoMov1 = 1129
-        elif fundoMov2 <= -1129:
-            fundoMov2 = 1129
-        
+        if fundoMov1 <= -1000:
+            fundoMov1 = 1000
+        elif fundoMov2 <= -1000:
+            fundoMov2 = 1000
+
         
         tela.blit(neymar, (posicaoXPersona,posicaoYPersona))
         tela.blit( morteA, (posicaoXMorte, posicaoYMorte) )
         texto = fonteMenu.render("Pontos: "+str(pontos), True, branco)
         tela.blit(texto, (700,15))
             
-        pixelsPersonaX = list(range(posicaoXPersona, posicaoXPersona+116))
-        pixelsPersonaY = list(range(posicaoYPersona, posicaoYPersona+51))
-        pixelsMorteX = list(range(posicaoXMorte, posicaoXMorte + 125))
-        pixelsMorteY = list(range(posicaoYMorte, posicaoYMorte + 25))
-        if  len( list( set(pixelsMorteY).intersection(set(pixelsPersonaY))) ) > dificuldade:
-            if len( list( set(pixelsMorteX).intersection(set(pixelsPersonaX))   ) )  > dificuldade:
-                escreverDados(nome, pontos)
-                dead()
-                
-            else:
-                print("Ainda Vivo, mas por pouco!")
-        else:
-            print("Ainda Vivo")
-        
+        rect_persona = pygame.Rect(
+    posicaoXPersona + 40,
+    posicaoYPersona + 25,
+    120,
+    100
+    )
+
+        rect_morte = pygame.Rect(
+    posicaoXMorte + 40,
+    posicaoYMorte + 30,
+    100,
+    90
+    )
+
+        if rect_persona.colliderect(rect_morte):
+            escreverDados(nome, pontos)
+            dead()
         
         pygame.display.update()
         relogio.tick(60)
